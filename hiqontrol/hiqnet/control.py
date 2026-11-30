@@ -1,3 +1,5 @@
+import struct
+
 import hiqnet
 from hiqnet.device import Device
 from hiqnet.protocol import FullyQualifiedAddress
@@ -43,9 +45,9 @@ class Control(object):
         message.multi_param_set_int(value, param_id)
         c.sendto(message, self.ip_address)
 
-    def set_channel_state(self, is_on: bool, object_address, channel_param):
+    def set_channel_state(self, is_on: bool, object_address, channel_param: int):
         c, message = self.init(self.hiqnet_address, vd_address=b'\x01', object_address=object_address)
-        message.multi_param_set_bool(is_on, channel_param)
+        message.multi_param_set_bool(is_on, struct.pack("!H", channel_param))
         c.sendto(message, self.ip_address)
 
     def param_sub_all(self, destination_address: FullyQualifiedAddress):
