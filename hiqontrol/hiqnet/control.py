@@ -55,9 +55,9 @@ class Control(object):
         message.parameter_subscribe_all(self.source_device.hiqnet_address, destination_address.vd_address, destination_address.object_address)
         c.sendto(message, self.ip_address)
 
-    def hello(self, destination_address: FullyQualifiedAddress):
+    def hello_info(self, remote_session_number, destination_address: FullyQualifiedAddress):
         c, message = self.init(destination_address.device_address, destination_address.vd_address, destination_address.object_address)
-        message.hello()
+        message.hello_info(remote_session_number)
         c.sendto(message, self.ip_address)
 
     def multi_param_sub(self):

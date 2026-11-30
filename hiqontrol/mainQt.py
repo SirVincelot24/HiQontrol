@@ -246,14 +246,14 @@ class MainWindow(QMainWindow):
         self.tcp_transport = transport
         self.control.tcp_transport = transport
         # self.control.get_attributes()
+
+    def send_param_sub_msgs(self):
         self.control.param_sub_all(FullyQualifiedAddress(SI_IMPACT_DEVICE_ADDRESS, vd_address=b'\x01', object_address=b'\x00\x00\x00'))
         self.control.param_sub_all(FullyQualifiedAddress(SI_IMPACT_DEVICE_ADDRESS, vd_address=b'\x01', object_address=b'\x00\x00\x01'))
         self.control.param_sub_all(FullyQualifiedAddress(SI_IMPACT_DEVICE_ADDRESS, vd_address=b'\x01', object_address=b'\x00\x00\x02'))
         self.control.param_sub_all(FullyQualifiedAddress(SI_IMPACT_DEVICE_ADDRESS, vd_address=b'\x01', object_address=b'\x00\x00\x15'))
         self.control.param_sub_all(FullyQualifiedAddress(SI_IMPACT_DEVICE_ADDRESS, vd_address=b'\x01', object_address=b'\x00\x00\x42'))
         self.control.param_sub_all(FullyQualifiedAddress(SI_IMPACT_DEVICE_ADDRESS, vd_address=b'\x01', object_address=b'\x00\x00\x3e'))
-
-        # self.control.multi_param_sub()
 
     def handle_message(self, message, host, protocol):
         """Handle messages received from twisted servers.
@@ -267,6 +267,10 @@ class MainWindow(QMainWindow):
         :type protocol: str
         :return:
         """
+        if message.message.name == "HELLO" and not message.flags.info:
+            self.control.hello_info(message.session_number,
+                                    FullyQualifiedAddress(SI_IMPACT_DEVICE_ADDRESS, vd_address=b'\x01', object_address=b'\x00\x00\x00'))
+            self.send_param_sub_msgs()
         # if (message.message.name == "DISCOINFO" and
         #         str(message.destination_address) == str(FullyQualifiedAddress.broadcast_address())):
         #     self.control.disco_info()

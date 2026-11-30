@@ -105,7 +105,7 @@ class Message(object):
         :type name: str
         """
         if identifier and name:
-            raise ValueError("You must no supply both a identifier and name.")
+            raise ValueError("You must not supply both a identifier and name.")
 
         if identifier:
             if identifier in self.MESSAGES:
