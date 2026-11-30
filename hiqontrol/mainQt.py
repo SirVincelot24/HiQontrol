@@ -49,7 +49,7 @@ class ChannelType(Enum):
 
 class ChannelStrip(QWidget):
     """
-    see godot implementation for the numbers
+    see Godot implementation for the numbers
     """
     channel_name: str = ""
     button_state: ButtonState = ButtonState.ON
@@ -91,6 +91,7 @@ class ChannelStrip(QWidget):
         self.volume_slider.setValue(1000)
         self.volume_slider.valueChanged.connect(lambda value: self.volume_test_box.setText(str(fader_to_db(value))))
         self.volume_test_box = QLineEdit(text="0")
+        self.volume_test_box.textEdited.connect(lambda value: self.volume_slider.setValue(int(value)))
         self.volume_test_box.setValidator(QIntValidator(bottom=-8832, top=640))
         self.volume_set_btn = QPushButton("Send")
 
