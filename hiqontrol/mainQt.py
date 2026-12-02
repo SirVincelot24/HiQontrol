@@ -96,7 +96,7 @@ class ChannelStrip(QWidget):
         self.volume_slider.setValue(1000)
         self.volume_slider.valueChanged.connect(lambda value: self.volume_test_box.setText(str(fader_to_db(value))))
         self.volume_test_box = QLineEdit(text="0")
-        self.volume_test_box.textEdited.connect(lambda value: self.volume_slider.setValue(int(value)))
+        self.volume_test_box.editingFinished.connect(lambda: self.volume_slider.setValue(int(self.volume_test_box.text())))
         self.volume_test_box.setValidator(QIntValidator(bottom=-8832, top=640))
         self.volume_set_btn = QPushButton("Send")
 
