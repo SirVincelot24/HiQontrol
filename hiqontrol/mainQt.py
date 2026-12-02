@@ -25,11 +25,16 @@ SI_IMPACT_IP = '192.168.178.33'
 SI_IMPACT_DEVICE_ADDRESS = 30850
 SI_IMPACT_SERIAL = b'\x53\x69\x49\x6d\x70\x61\x63\x74\x38\x32\x37\x38\x38\x32\x00\x00'
 
+error_handler = logging.StreamHandler(sys.stderr)
+error_handler.setLevel(logging.ERROR)
+debug_handler = logging.StreamHandler(sys.stdout)
+debug_handler.addFilter(lambda record: record.levelno <= logging.INFO)
 logging.basicConfig(level=logging.DEBUG,
                     format='%(asctime)s [%(levelname)s] %(name)s: %(message)s',
                     handlers=[
-                        logging.StreamHandler(),
-                        logging.FileHandler("app.log", encoding="utf-8")
+                        debug_handler,
+                        logging.FileHandler("app.log", encoding="utf-8"),
+                        error_handler
                     ])
 logger = logging.getLogger(__name__)
 
@@ -267,6 +272,7 @@ class MainWindow(QMainWindow):
         :type protocol: str
         :return:
         """
+        logger.debug(message)
         if message.message.name == "HELLO" and not message.flags.info:
             self.control.hello_info(message.session_number,
                                     FullyQualifiedAddress(SI_IMPACT_DEVICE_ADDRESS, vd_address=b'\x01', object_address=b'\x00\x00\x00'))

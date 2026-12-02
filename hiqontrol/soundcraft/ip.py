@@ -5,15 +5,16 @@ In order to build ViSi Remote, sending VU meters data was required.
 Soundcraft added these network messages to the standard HiQnet.
 """
 
-from __future__ import print_function
-
 __author__ = 'Raphaël Doursenaud'
 
 import binascii
+import logging
+
 from twisted.internet import protocol
 
 VUMETER_IP_PORT = 3333
 
+logger = logging.getLogger(__name__)
 
 class VuMeterUDPPRotocol(protocol.DatagramProtocol):
     """Soundcraft VU Meter Twisted UDP protocol."""
@@ -33,14 +34,13 @@ class VuMeterUDPPRotocol(protocol.DatagramProtocol):
         """
         (host, port) = addr
 
-        # FIXME: debugging output should go into a logger
-        print("<=")
-        print(self.name + " data:")
-        print(binascii.hexlify(data))
-        print("from ", end="")
-        print(host, end="")
-        print(":", end="")
-        print(port)
+        logger.debug("<=")
+        logger.debug(self.name + " data:")
+        logger.debug(binascii.hexlify(data))
+        logger.debug("from ", end="")
+        logger.debug(host, end="")
+        logger.debug(":", end="")
+        logger.debug(port)
 
         # TODO: Process some more :)
         self.app.handle_message(data, host, self.name)

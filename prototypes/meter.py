@@ -2,16 +2,17 @@
 # *- coding: utf-8 -*
 """Prototype UDP packet sniffer for soundcraft VU meter protocol."""
 
-from __future__ import print_function
-
 __author__ = 'Raphaël Doursenaud'
 
+import logging
 import socket
 import sys
 import binascii
 
 IPV4 = ''
 PORT = 3333
+
+logger = logging.getLogger(__name__)
 
 
 def main(argv):
@@ -25,10 +26,10 @@ def main(argv):
 
 # noinspection PyArgumentList
 def parse_packet(packet):
-    print("Packet size: ", end="")
-    print(sys.getsizeof(packet))
-    print("Packet content: ", end="")
-    print(binascii.hexlify(packet))
+    logger.debug("Packet size: ", end="")
+    logger.debug(sys.getsizeof(packet))
+    logger.debug("Packet content: ", end="")
+    logger.debug(binascii.hexlify(packet))
 
 if __name__ == "__main__":
     main(sys.argv)

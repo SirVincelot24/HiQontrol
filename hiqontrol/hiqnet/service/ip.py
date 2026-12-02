@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 """HiQnet IP communication."""
 
-from __future__ import print_function
-
 __author__ = 'Raphaël Doursenaud'
 
 import binascii
@@ -50,7 +48,7 @@ class Connection(object):
         else:
             # noinspection PyArgumentList
             self.udp_transport.write(bytes(command), (destination, PORT))
-        logger.debug("=>")  # DEBUG
+        logger.debug("=> Outgoing Packet")  # DEBUG
         logger.debug(vars(command))  # DEBUG
 
 class TCPProtocol(protocol.Protocol):
@@ -71,9 +69,11 @@ class TCPProtocol(protocol.Protocol):
         :type data: bytes
         """
         logger.debug("<=")
-        logger.debug(self.name + " data:")
-        logger.debug(binascii.hexlify(data))
-        command = Command(command=data)
+        logger.debug(f"{self.name} data")
+        try:
+            command = Command(command=data)
+        except BufferError as e:
+            logger.error(e, exc_info=True)
         logger.debug(vars(command))  # DEBUG
 
         # TODO: Process some more :)
@@ -103,11 +103,8 @@ class UDPProtocol(protocol.DatagramProtocol):
         """
         (host, port) = addr
 
-        # FIXME: debugging output should go into a logger
         logger.debug("<=")
-        logger.debug(self.name + "data:")
-        logger.debug(binascii.hexlify(datagram))
-        logger.debug("from " + str(host) + ":" + str(port))
+        logger.debug(f"{self.name} data from {str(host)}:{str(port)}")
         command = Command(command=datagram)
         logger.debug(vars(command))  # DEBUG
 
@@ -122,6 +119,3 @@ class Factory(protocol.Factory):
 
     def __init__(self, app):
         self.app = app
-
-    def startFactory(self):
-        print(f"startFactory with app {self.app}")

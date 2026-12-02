@@ -16,8 +16,6 @@ Virtual devices, objects and parameters
 Have a Class Name and a Class ID
 """
 
-from __future__ import print_function
-
 __author__ = 'Raphaël Doursenaud'
 
 from .flags import *

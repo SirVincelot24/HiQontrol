@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 """HiQnet protocol library."""
 
-from __future__ import print_function
-
 __author__ = 'Raphaël Doursenaud'
 
 import itertools
@@ -329,7 +327,9 @@ class Command(object):
 
         :param command: The binary command to decode
         """
+        logger.debug("Decoding command...")
         logger.debug("Real command length: " + str(len(command)))
+        logger.debug(command)
         if len(command) < MIN_HEADER_LEN:
             raise BufferError("Command too short")
         self.version = command[0]
@@ -364,7 +364,7 @@ class Command(object):
             if self.flags.session:
                 self.session_number = struct.unpack('!H', command[index:index + 2])[0]
                 index += 2
-                print(self.session_number)  # DEBUG
+                logger.debug(self.session_number)  # DEBUG
         self.payload = command[self.headerlen:self.commandlen]
 
         # TODO: decode payload by message type
@@ -385,19 +385,17 @@ class Command(object):
         """
         # Message type
         if self.flags.b.info:
-            print("DiscoInfo(I)")
+            logger.debug("DiscoInfo(I)")
         else:
-            print("DiscoInfo(Q)")
+            logger.debug("DiscoInfo(Q)")
 
         index = 0
 
         size = 2
-        print("Device address: ", end='')
-        print(struct.unpack('!H', self.payload[index:index + size])[0])
+        logger.debug(f"Device address: {struct.unpack('!H', self.payload[index:index + size])[0]}")
         index += size
 
-        print("Cost: ", end='')
-        print(self.payload[index])
+        logger.debug(f"Cost: {self.payload[index]}")
         index += 1
 
         # TODO: extract this algo as the "BLOCK" type
@@ -405,30 +403,25 @@ class Command(object):
         data_len = struct.unpack('!H', self.payload[index:index + size])[0]
         index += size
         size = data_len
-        print("Serial number: ", end='')
         serial_number = ''
         while size:
             serial_number += chr(self.payload[index])
             index += 1
             size -= 1
-        print(serial_number)
+        logger.debug(f"Serial number: {serial_number}")
 
         size = 4
-        print("Max message size: ", end='')
-        print(struct.unpack('!L', self.payload[index:index + size])[0])
+        logger.debug(f"Max message size: {struct.unpack('!L', self.payload[index:index + size])[0]}")
         index += size
 
         size = 2
-        print("Keep alive period: ", end='')
-        print(struct.unpack('!H', self.payload[index:index + size])[0])
+        logger.debug(f"Keep alive period: {struct.unpack('!H', self.payload[index:index + size])[0]}")
         index += size
 
-        print("NetworkID: ", end='')
         network_id = self.payload[index]
-        print(network_id)
+        logger.debug(f"NetworkID: {network_id}")
         index += 1
 
-        print("NetworkInfo: ", end='')
         if network_id == NetworkInfo.NET_ID_TCP_IP:
             # TCP/IP
             size = 6
@@ -454,14 +447,14 @@ class Command(object):
                                          ip_address=ip_address, subnet_mask=subnet_mask,
                                          gateway_address=gateway_address)
 
-            print(vars(network_info))  # DEBUG
-
         elif network_id == NetworkInfo.NET_ID_RS232:
             network_info = RS232NetworkInfo
             raise NotImplementedError
 
         else:
             raise NotImplementedError
+
+        logger.debug(f"NetworkInfo: {vars(network_info)}")
 
     @property
     def version(self):

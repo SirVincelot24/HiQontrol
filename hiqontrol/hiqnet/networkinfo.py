@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""HiQnet device network informations."""
-
-from __future__ import print_function
+"""HiQnet device network information."""
 
 __author__ = 'Raphaël Doursenaud'
 
