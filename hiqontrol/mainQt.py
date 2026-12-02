@@ -287,6 +287,30 @@ class MainWindow(QMainWindow):
         # logger.debug(protocol + '(' + str(host) + ')' + str(binascii.hexlify(bytes(message))))
 
 if __name__ == '__main__':
+    ## DEBUG ##
+    hello = (
+            # Discoinfo 1
+            b"\x02\x19\x00\x00\x00Hx\x82\x00\x00"           # HERE ↓
+            b"\x00\x004\xef\x00\x00\x00\x00\x00\x00\x00\x04\x08\x00Gx"
+            b"\x82\x01\x00\x10SiImpact8278"
+            b"82\x00\x00\x00\x00\x80\x00'\x10\x01\x00\x17$\x82x"
+            b"\x82\x00\xc0\xa8\xb2!\xff\xff\xff\x00\x00\x00\x00\x00"
+            # Discoinfo 2
+            b"\x02\x19\x00\x00\x00Hx\x82\x00\x00"           # HERE ↓
+            b"\x00\x004\xef\x00\x00\x00\x00\x00\x00\x00\x04\x08\x00Tx"
+            b"\x82\x01\x00\x10SiImpact8278"
+            b"82\x00\x00\x00\x00\x80\x00'\x10\x01\x00\x17$\x82x"
+            b"\x82\x00\xc0\xa8\xb2!\xff\xff\xff\x00\x00\x00\x00\x00"
+            # Hello with wrong sequence number
+            b"\x02\x19\x00\x00\x00\x1dx\x82\x00\x00"        # HERE ↓
+            b"\x00\x004\xef\x00\x00\x00\x00\x00\x08\x00\x00\x08\x00U\x81\x8e"
+            b"\x01/")
+    # try:
+    #     command = Command(command=hello)
+    # except BufferError as e:
+    #     logger.error(e)
+    ## DEBUG END ##
+
     # Create the Qt Application
     app = QApplication(sys.argv)
 
